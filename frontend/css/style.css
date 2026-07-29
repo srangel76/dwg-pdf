@@ -1,0 +1,509 @@
+/* =========================================
+   Variáveis e Reset
+   ========================================= */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blue-50: #E6F1FB; --blue-200: #85B7EB; --blue-600: #185FA5; --blue-800: #0C447C;
+  --gray-50: #F1EFE8; --gray-100: #D3D1C7; --gray-400: #888780; --gray-700: #444441; --gray-900: #2C2C2A;
+  --teal-50: #E1F5EE; --teal-200: #5DCAA5; --teal-600: #0F6E56; --teal-800: #085041;
+  --coral-50: #FAECE7; --coral-200: #F0997B; --coral-600: #993C1D;
+  --green-50: #EAF3DE; --green-200: #97C459; --green-600: #3B6D11; --green-800: #27500A;
+  --amber-50: #FAEEDA; --amber-600: #854F0B;
+  --surface: #FAFAF8;
+  --radius: 8px;
+}
+
+body { 
+  background: var(--surface); 
+  color: var(--gray-900); 
+  min-height: 100vh; 
+  font-family: 'Inter', system-ui, sans-serif; 
+}
+
+/* =========================================
+   Header
+   ========================================= */
+header {
+  border-bottom: 1px solid var(--gray-100); 
+  padding: 0 2rem; 
+  height: 60px;
+  display: flex; 
+  align-items: center; 
+  justify-content: space-between;
+  background: #fff; 
+  position: sticky; 
+  top: 0; 
+  z-index: 10;
+}
+
+.logo { 
+  display: flex; 
+  align-items: center; 
+  gap: 10px; 
+  font-weight: 600; 
+  font-size: 15px; 
+}
+
+.logo-icon {
+  width: 32px; 
+  height: 32px; 
+  background: var(--blue-600);
+  border-radius: 8px; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+}
+
+.logo-icon svg { 
+  width: 18px; 
+  height: 18px; 
+  fill: none; 
+  stroke: #fff; 
+  stroke-width: 1.8; 
+}
+
+.badge {
+  font-size: 11px; 
+  font-weight: 500; 
+  padding: 3px 10px;
+  background: var(--teal-50); 
+  color: var(--teal-600);
+  border-radius: 20px; 
+  border: 1px solid var(--teal-200);
+}
+
+/* =========================================
+   Main Layout
+   ========================================= */
+main { 
+  max-width: 760px; 
+  margin: 0 auto; 
+  padding: 3rem 1.5rem 5rem; 
+}
+
+.hero { 
+  text-align: center; 
+  margin-bottom: 2.5rem; 
+}
+
+.hero h1 { 
+  font-size: 2rem; 
+  font-weight: 600; 
+  line-height: 1.25; 
+  margin-bottom: .75rem; 
+}
+
+.hero p { 
+  font-size: 1rem; 
+  color: var(--gray-400); 
+  max-width: 480px; 
+  margin: 0 auto; 
+}
+
+.formats {
+  display: flex; 
+  justify-content: center; 
+  gap: 8px; 
+  margin-top: 1rem;
+}
+
+.fmt-pill {
+  font-size: 12px; 
+  font-weight: 500; 
+  padding: 4px 14px;
+  border-radius: 20px; 
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.fmt-dwg { 
+  background: var(--teal-50); 
+  color: var(--teal-600); 
+  border: 1px solid var(--teal-200); 
+}
+
+.fmt-dxf { 
+  background: var(--blue-50); 
+  color: var(--blue-600); 
+  border: 1px solid var(--blue-200); 
+}
+
+.fmt-arrow { 
+  color: var(--gray-400); 
+  font-size: 14px; 
+  display: flex; 
+  align-items: center; 
+}
+
+/* =========================================
+   Cards
+   ========================================= */
+.card {
+  background: #fff; 
+  border: 1px solid var(--gray-100);
+  border-radius: 16px; 
+  padding: 2rem; 
+  margin-bottom: 1rem;
+}
+
+.card-title {
+  font-size: 11px; 
+  font-weight: 500; 
+  color: var(--gray-400);
+  text-transform: uppercase; 
+  letter-spacing: .07em; 
+  margin-bottom: 1.25rem;
+}
+
+/* =========================================
+   Dropzone
+   ========================================= */
+#dropzone {
+  border: 2px dashed var(--gray-100); 
+  border-radius: 12px;
+  padding: 3rem 2rem; 
+  text-align: center; 
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+
+#dropzone:hover, #dropzone.drag { 
+  border-color: var(--blue-200); 
+  background: var(--blue-50); 
+}
+
+#dropzone input { 
+  display: none; 
+}
+
+.drop-icon { 
+  margin: 0 auto 1rem; 
+  color: var(--blue-200); 
+  width: 48px; 
+  height: 48px; 
+}
+
+.drop-icon svg { 
+  width: 100%; 
+  height: 100%; 
+}
+
+#dropzone h3 { 
+  font-size: 15px; 
+  font-weight: 500; 
+  margin-bottom: .35rem; 
+}
+
+#dropzone p { 
+  font-size: 13px; 
+  color: var(--gray-400); 
+}
+
+/* =========================================
+   File Selected
+   ========================================= */
+.file-selected {
+  display: flex; 
+  align-items: center; 
+  gap: 12px;
+  background: var(--blue-50); 
+  border: 1px solid var(--blue-200);
+  border-radius: 10px; 
+  padding: 1rem 1.25rem; 
+  margin-top: 1rem;
+}
+
+.file-selected .fname { 
+  font-size: 14px; 
+  font-weight: 500; 
+  color: var(--blue-800); 
+}
+
+.file-selected .fsize { 
+  font-size: 12px; 
+  color: var(--gray-400); 
+}
+
+.file-remove { 
+  margin-left: auto; 
+  cursor: pointer; 
+  color: var(--gray-400); 
+}
+
+.file-remove:hover { 
+  color: var(--gray-900); 
+}
+
+.type-badge {
+  font-size: 11px; 
+  font-weight: 500; 
+  padding: 2px 8px;
+  border-radius: 5px; 
+  font-family: 'JetBrains Mono', monospace;
+  flex-shrink: 0;
+}
+
+.type-dwg { 
+  background: var(--teal-50); 
+  color: var(--teal-600); 
+  border: 1px solid var(--teal-200); 
+}
+
+.type-dxf { 
+  background: var(--blue-50); 
+  color: var(--blue-600); 
+  border: 1px solid var(--blue-200); 
+}
+
+/* =========================================
+   Options Grid
+   ========================================= */
+.options-grid { 
+  display: grid; 
+  grid-template-columns: 1fr 1fr 1fr; 
+  gap: 1rem; 
+}
+
+.field label {
+  display: block; 
+  font-size: 11px; 
+  font-weight: 500; 
+  color: var(--gray-400);
+  margin-bottom: .4rem; 
+  text-transform: uppercase; 
+  letter-spacing: .05em;
+}
+
+select {
+  width: 100%; 
+  appearance: none; 
+  background: var(--surface);
+  border: 1px solid var(--gray-100); 
+  border-radius: var(--radius);
+  padding: .55rem .9rem; 
+  font-size: 14px; 
+  color: var(--gray-900);
+  cursor: pointer; 
+  outline: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' stroke='%23888' fill='none' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; 
+  background-position: right .75rem center; 
+  padding-right: 2rem;
+  transition: border-color .2s;
+}
+
+select:focus { 
+  border-color: var(--blue-200); 
+}
+
+/* =========================================
+   Convert Button
+   ========================================= */
+#btn-convert {
+  width: 100%; 
+  padding: 1rem; 
+  border: none; 
+  border-radius: 12px;
+  background: var(--blue-600); 
+  color: #fff; 
+  font-size: 15px; 
+  font-weight: 500;
+  cursor: pointer; 
+  transition: background .2s, transform .1s;
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  gap: 8px;
+  margin-top: 1rem;
+}
+
+#btn-convert:hover:not(:disabled) { 
+  background: var(--blue-800); 
+}
+
+#btn-convert:active:not(:disabled) { 
+  transform: scale(.99); 
+}
+
+#btn-convert:disabled { 
+  background: var(--gray-100); 
+  color: var(--gray-400); 
+  cursor: not-allowed; 
+}
+
+#btn-convert svg { 
+  width: 18px; 
+  height: 18px; 
+  stroke: currentColor; 
+  fill: none; 
+  stroke-width: 2; 
+}
+
+/* =========================================
+   Progress Bar
+   ========================================= */
+.progress-bar { 
+  height: 4px; 
+  background: var(--gray-100); 
+  border-radius: 99px; 
+  overflow: hidden; 
+  margin-top: 1rem; 
+  display: none; 
+}
+
+.progress-fill { 
+  height: 100%; 
+  width: 40%; 
+  background: var(--blue-600); 
+  border-radius: 99px; 
+  animation: slide 1.2s linear infinite; 
+}
+
+@keyframes slide { 
+  0% { transform: translateX(-200%); } 
+  100% { transform: translateX(400%); } 
+}
+
+.status-label { 
+  text-align: center; 
+  font-size: 13px; 
+  color: var(--gray-400); 
+  margin-top: .5rem; 
+  display: none; 
+}
+
+/* =========================================
+   Error Box
+   ========================================= */
+#error-box {
+  display: none; 
+  background: var(--coral-50); 
+  border: 1px solid var(--coral-200);
+  border-radius: 12px; 
+  padding: 1rem 1.25rem; 
+  margin-top: 1rem;
+  color: var(--coral-600); 
+  font-size: 14px; 
+  line-height: 1.5;
+}
+
+#error-box strong { 
+  display: block; 
+  margin-bottom: .25rem; 
+}
+
+/* =========================================
+   Result Section
+   ========================================= */
+#result {
+  display: none; 
+  margin-top: 1.25rem;
+  background: var(--green-50); 
+  border: 1px solid var(--green-200);
+  border-radius: 14px; 
+  padding: 1.5rem;
+}
+
+.result-header { 
+  display: flex; 
+  align-items: center; 
+  gap: 12px; 
+  margin-bottom: 1rem; 
+}
+
+.result-check {
+  width: 38px; 
+  height: 38px; 
+  background: var(--green-600); 
+  border-radius: 50%;
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  flex-shrink: 0;
+}
+
+.result-check svg { 
+  width: 20px; 
+  height: 20px; 
+  stroke: #fff; 
+  fill: none; 
+  stroke-width: 2.5; 
+}
+
+.result-title { 
+  font-weight: 600; 
+  font-size: 15px; 
+  color: var(--green-600); 
+}
+
+.result-sub { 
+  font-size: 12px; 
+  color: var(--gray-400); 
+}
+
+.info-chips { 
+  display: flex; 
+  gap: 8px; 
+  flex-wrap: wrap; 
+  margin-bottom: 1.25rem; 
+}
+
+.chip {
+  font-size: 12px; 
+  font-weight: 500; 
+  padding: 4px 12px; 
+  background: #fff;
+  border: 1px solid var(--gray-100); 
+  border-radius: 20px; 
+  color: var(--gray-700);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+#btn-download {
+  display: inline-flex; 
+  align-items: center; 
+  gap: 8px;
+  background: var(--green-600); 
+  color: #fff; 
+  border: none; 
+  border-radius: 10px;
+  padding: .7rem 1.5rem; 
+  font-size: 14px; 
+  font-weight: 500;
+  cursor: pointer; 
+  text-decoration: none; 
+  transition: background .2s;
+}
+
+#btn-download:hover { 
+  background: var(--green-800); 
+}
+
+#btn-download svg { 
+  width: 16px; 
+  height: 16px; 
+  stroke: currentColor; 
+  fill: none; 
+  stroke-width: 2; 
+}
+
+/* =========================================
+   Footer
+   ========================================= */
+footer { 
+  text-align: center; 
+  padding: 2rem; 
+  font-size: 12px; 
+  color: var(--gray-100); 
+}
+
+/* =========================================
+   Responsividade
+   ========================================= */
+@media (max-width: 640px) {
+  header { padding: 0 1rem; }
+  main { padding: 2rem 1rem 4rem; }
+  .hero h1 { font-size: 1.5rem; }
+  .options-grid { grid-template-columns: 1fr; }
+  .card { padding: 1.5rem; }
+}
